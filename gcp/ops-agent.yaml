@@ -1,0 +1,19 @@
+# 網站的 Ops Agent 設定：收集 Nginx 的存取紀錄與錯誤紀錄
+logging:
+  receivers:
+    course_site_access:
+      type: files
+      include_paths: [/var/log/course-site/access.json]
+    course_site_error:
+      type: files
+      include_paths: [/var/log/course-site/error.log]
+  processors:
+    course_site_json:
+      type: parse_json
+  service:
+    pipelines:
+      course_site_access:
+        receivers: [course_site_access]
+        processors: [course_site_json]
+      course_site_error:
+        receivers: [course_site_error]
